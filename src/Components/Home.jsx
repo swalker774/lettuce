@@ -4,6 +4,7 @@ import 'react-responsive-carousel/lib/styles/carousel.min.css';
 import heroImage1 from '../Assets/hero1.jpg';
 import heroImage2 from '../Assets/hero2.jpg';
 import heroImage3 from '../Assets/hero3.jpg';
+import heroImage4 from '../Assets/hero4.jpg';
 import image1 from '../Assets/food1.jpg';
 import image2 from '../Assets/food2.jpg';
 import image3 from '../Assets/food3.jpg';
@@ -13,9 +14,7 @@ import image6 from '../Assets/food6.jpg';
 
 const initialReviews = [
   {
-    name: "Jane Doe",
-    review: "The food was absolutely amazing and the service was top-notch. Highly recommend!",
-    date: "July 12, 2024"
+    review: "Joan and her team at Lettuce Cook are phenomenal. She never skimps on quality, uses only the freshest ingredients and always goes above and beyond. We always get rave reviews whenever we use Lettuce Cook for our small and large catering events. Some of our favorite go-to menu items that are sure to be a hit... Beef Wellington Bites, Lasagna, every single salad she makes... her fruit salad and don't forget the cookies!",
   },
   {
     name: "John Smith",
@@ -30,7 +29,7 @@ const initialReviews = [
 ];
 
 const Home = ({ heroVisible }) => {
-  const [reviews, setReviews] = useState(initialReviews);
+  const [reviews] = useState(initialReviews); 
   const [newReview, setNewReview] = useState({ name: "", review: "" });
 
   const handleReviewChange = (e) => {
@@ -38,12 +37,35 @@ const Home = ({ heroVisible }) => {
     setNewReview({ ...newReview, [name]: value });
   };
 
-  const handleReviewSubmit = (e) => {
+  const handleReviewSubmit = async (e) => {
     e.preventDefault();
-    const date = new Date().toLocaleDateString();
-    setReviews([...reviews, { ...newReview, date }]);
-    setNewReview({ name: "", review: "" });
+    const reviewData = {
+      name: newReview.name,
+      review: newReview.review,
+      date: new Date().toLocaleDateString(),
+    };
+  
+    try {
+      const response = await fetch("http://localhost:5001/send-review", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(reviewData),
+      });
+  
+      if (response.ok) {
+        alert("Thank you for your review! It has been sent.");
+        setNewReview({ name: "", review: "" });
+      } else {
+        alert("Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      console.error("Error submitting review:", error);
+      alert("Error submitting review.");
+    }
   };
+  
 
   return (
     <>
@@ -58,63 +80,28 @@ const Home = ({ heroVisible }) => {
             showArrows={false}
             showStatus={false}
           >
-            <div className="w-full min-h-[400px] flex flex-col justify-center items-left text-left p-12"
-              style={{
-                backgroundImage: `url(${heroImage1})`,
-                backgroundSize: 'cover',
-                backgroundPosition: '50% 80%',
-                backgroundRepeat: 'no-repeat',
-                color: '#ffffff',
-                position: 'relative',
-                height: '65vh',
-              }}
-            >
-              <div className="absolute inset-0 bg-black opacity-50"></div>
-              <div className="relative z-10">
-                <h1 className='text-5xl font-bold mb-4'>Lettuce Cook!</h1>
-                <p className='text-lg'>
-                  From intimate gatherings to grand celebrations, our catering services provide personalized menus and exquisite flavors to make your event unforgettable.
-                </p>
+            {[heroImage1, heroImage2, heroImage3, heroImage4].map((image, index) => (
+              <div key={index}
+                className="w-full min-h-[400px] flex flex-col justify-center items-left text-left p-12"
+                style={{
+                  backgroundImage: `url(${image})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: '50% 70%',
+                  backgroundRepeat: 'no-repeat',
+                  color: '#ffffff',
+                  position: 'relative',
+                  height: '65vh',
+                }}
+              >
+                <div className="absolute inset-0 bg-black opacity-50"></div>
+                <div className="relative z-10">
+                  <h1 className='text-5xl font-bold mb-4'>Lettuce Cook!</h1>
+                  <p className='text-lg'>
+                    From intimate gatherings to grand celebrations, our catering services provide personalized menus and exquisite flavors to make your event unforgettable.
+                  </p>
+                </div>
               </div>
-            </div>
-            <div className="w-full min-h-[400px] flex flex-col justify-center items-left text-left p-12"
-              style={{
-                backgroundImage: `url(${heroImage2})`,
-                backgroundSize: 'cover',
-                backgroundPosition: '50% 70%',
-                backgroundRepeat: 'no-repeat',
-                color: '#ffffff',
-                position: 'relative',
-                height: '65vh',
-              }}
-            >
-              <div className="absolute inset-0 bg-black opacity-50"></div>
-              <div className="relative z-10">
-                <h1 className='text-5xl font-bold mb-4'>Lettuce Cook!</h1>
-                <p className='text-lg'>
-                From intimate gatherings to grand celebrations, our catering services provide personalized menus and exquisite flavors to make your event unforgettable.
-                </p>
-              </div>
-            </div>
-            <div className="w-full min-h-[400px] flex flex-col justify-center items-left text-left p-12"
-              style={{
-                backgroundImage: `url(${heroImage3})`,
-                backgroundSize: 'cover',
-                backgroundPosition: '50% 35%',
-                backgroundRepeat: 'no-repeat',
-                color: '#ffffff',
-                position: 'relative',
-                height: '65vh',
-              }}
-            >
-              <div className="absolute inset-0 bg-black opacity-50"></div>
-              <div className="relative z-10">
-                <h1 className='text-5xl font-bold mb-4'>Lettuce Cook!</h1>
-                <p className='text-lg'>
-                From intimate gatherings to grand celebrations, our catering services provide personalized menus and exquisite flavors to make your event unforgettable.
-                </p>
-              </div>
-            </div>
+            ))}
           </Carousel>
 
           {/* Slideshow Section */}
@@ -129,24 +116,11 @@ const Home = ({ heroVisible }) => {
                 showArrows={true}
                 showStatus={false}
               >
-                <div>
-                  <img src={image1} alt="Delicious Food 1" className="rounded-lg" />
-                </div>
-                <div>
-                  <img src={image2} alt="Delicious Food 2" className="rounded-lg" />
-                </div>
-                <div>
-                  <img src={image3} alt="Delicious Food 3" className="rounded-lg" />
-                </div>
-                <div>
-                  <img src={image4} alt="Delicious Food 4" className="rounded-lg" />
-                </div>
-                <div>
-                  <img src={image5} alt="Delicious Food 5" className="rounded-lg" />
-                </div>
-                <div>
-                  <img src={image6} alt="Delicious Food 6" className="rounded-lg" />
-                </div>
+                {[image1, image2, image3, image4, image5, image6].map((img, index) => (
+                  <div key={index}>
+                    <img src={img} alt={`Delicious Food ${index + 1}`} className="rounded-lg" />
+                  </div>
+                ))}
               </Carousel>
             </div>
           </div>

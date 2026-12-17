@@ -2,8 +2,8 @@ import React from 'react';
 
 const Contact = () => {
   return (
-    <div name='contact' className='w-full h-screen bg-gradient-to-b from-white to-[#b9c6ba] flex justify-center items-center p-4'>
-        <form method='POST' action="https://getform.io/f/rbeqkmyb" className='flex flex-col max-w-[600px] w-full bg-white p-8 rounded-lg shadow-md'>
+<div name='contact' className='w-full min-h-screen bg-gradient-to-b from-white to-[#b9c6ba] flex justify-center items-center p-4'>
+<form method='POST' action="https://getform.io/f/rbeqkmyb" className='flex flex-col max-w-[600px] w-full bg-white p-8 rounded-lg shadow-md'>
             <div className='pb-8'>
                 <p className='text-4xl font-bold inline border-b-4 border-green-600 text-gray-800'>Get in Touch!</p>
                 <p className='text-gray-800 py-4'>Submit the form below or shoot us an email - lettucecookllc@gmail.com</p>
@@ -19,3 +19,4 @@ const Contact = () => {
 }
 
 export default Contact;
+

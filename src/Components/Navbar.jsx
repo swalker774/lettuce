@@ -31,7 +31,7 @@ const Navbar = ({ setHeroVisible }) => {
           <Link to="/" onClick={handleClose} className="hover:text-[#8BC34A]">Home</Link>
         </li>
         <li>
-          <Link to="/menu" onClick={handleClose} className="hover:text-[#8BC34A]">Menu</Link>
+          <Link to="/menu" onClick={handleClose} className="hover:text-[#8BC34A]">What we Offer</Link>
         </li>
         <li>
           <Link to="/about" onClick={handleClose} className="hover:text-[#8BC34A]">About Us</Link>
@@ -48,12 +48,12 @@ const Navbar = ({ setHeroVisible }) => {
 
       {/* Mobile menu */}
       <div className={`${!nav ? 'hidden' : 'absolute top-0 left-0 w-full h-screen bg-white flex flex-col justify-center items-center'}`}>
-        <ul className="space-y-6 text-2xl text-[#176d1a]">
+        <ul className="space-y-6 text-3xl text-[#176d1a]">
           <li>
             <Link onClick={handleClose} to="/">Home</Link>
           </li>
           <li>
-            <Link onClick={handleClose} to="/menu">Menu</Link>
+            <Link onClick={handleClose} to="/menu">What we Offer</Link>
           </li>
           <li>
             <Link onClick={handleClose} to="/about">About Us</Link>
